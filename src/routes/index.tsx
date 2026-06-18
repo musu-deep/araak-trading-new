@@ -9,15 +9,15 @@ import heroWelding from "@/assets/hero-welding.jpg";
 import bannerGenerators from "@/assets/banner-generators.jpg";
 import bannerConstruction from "@/assets/banner-construction.jpg";
 import bannerPowertools from "@/assets/banner-powertools.jpg";
-import { ChevronLeft, Truck, ShieldCheck, Headset, CreditCard } from "lucide-react";
+import { ChevronLeft, Truck, ShieldCheck, Headset, CreditCard, Building2, PackageCheck, Factory, MapPinned } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "أراك التجارية — معدات صناعية وأدوات احترافية في السعودية" },
+      { title: "أراك التجارية — معدات بناء وديكور وأدوات صناعية في السعودية" },
       { name: "description", content: "تسوّق أحدث المعدات الصناعية، الأدوات الكهربائية، المولدات، الضواغط، ومعدات البناء بأفضل الأسعار وشحن سريع لجميع مدن المملكة." },
       { property: "og:title", content: "أراك التجارية" },
-      { property: "og:description", content: "شريكك الموثوق في المعدات والأدوات الصناعية الاحترافية." },
+      { property: "og:description", content: "شريكك الموثوق في معدات البناء والديكور والأدوات الصناعية الاحترافية." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
     ],
@@ -31,6 +31,7 @@ function Index() {
     <div dir="rtl" className="min-h-screen bg-background font-sans">
       <Header />
       <Hero />
+      <TrustBar />
       <QuickCategoriesStrip />
       <CategoryBanners />
       <FeatureBar />
@@ -57,6 +58,12 @@ function Hero() {
           </h1>
           <p className="text-muted-foreground text-lg">أسمنت، حديد تسليح، جبس بورد، دهانات، عزل صخري ومائي — جودة معتمدة وتوصيل لجميع مدن المملكة.</p>
           <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+            <a
+  href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent("السلام عليكم، أحتاج عرض سعر خلال 24 ساعة من أراك التجارية.")}`}
+  className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background font-bold rounded-md hover:opacity-90 transition-opacity shadow-[var(--shadow-hover)]"
+>
+  احصل على عرض سعر خلال 24 ساعة
+</a>
             <Link to="/category/$slug" params={{ slug: "building-materials" }} className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-bold rounded-md hover:bg-[var(--primary-dark)] transition-colors shadow-[var(--shadow-hover)]">
               تسوّق مواد البناء <ChevronLeft className="w-4 h-4" />
             </Link>
@@ -68,6 +75,33 @@ function Hero() {
         <div className="order-1 md:order-2">
           <img src={heroCompressor} alt="ضاغط هواء" width={1600} height={700} className="w-full h-auto rounded-lg object-cover" />
         </div>
+      </div>
+    </section>
+  );
+}
+
+function TrustBar() {
+  const stats = [
+    { icon: Building2, value: "+5000", label: "عميل ومقاول" },
+    { icon: Factory, value: "+120", label: "مورد معتمد" },
+    { icon: PackageCheck, value: "+20,000", label: "منتج صناعي" },
+    { icon: MapPinned, value: "كل المملكة", label: "تغطية وتوصيل" },
+  ];
+
+  return (
+    <section className="bg-card border-b border-border">
+      <div className="container mx-auto px-4 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
+        {stats.map((s) => (
+          <div key={s.label} className="flex items-center gap-3 rounded-xl bg-background p-4 shadow-sm border border-border/70">
+            <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <s.icon className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xl font-extrabold text-foreground leading-none">{s.value}</div>
+              <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
