@@ -1,0 +1,208 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { ProductCard } from "@/components/site/ProductCard";
+import { QUICK_CATEGORIES, BRANDS, PRODUCTS, COMPANY } from "@/lib/araak-data";
+import heroCompressor from "@/assets/hero-compressor.jpg";
+import heroWelding from "@/assets/hero-welding.jpg";
+import bannerGenerators from "@/assets/banner-generators.jpg";
+import bannerConstruction from "@/assets/banner-construction.jpg";
+import bannerPowertools from "@/assets/banner-powertools.jpg";
+import { ChevronLeft, Truck, ShieldCheck, Headset, CreditCard } from "lucide-react";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "أراك التجارية — معدات صناعية وأدوات احترافية في السعودية" },
+      { name: "description", content: "تسوّق أحدث المعدات الصناعية، الأدوات الكهربائية، المولدات، الضواغط، ومعدات البناء بأفضل الأسعار وشحن سريع لجميع مدن المملكة." },
+      { property: "og:title", content: "أراك التجارية" },
+      { property: "og:description", content: "شريكك الموثوق في المعدات والأدوات الصناعية الاحترافية." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return (
+    <div dir="rtl" className="min-h-screen bg-background font-sans">
+      <Header />
+      <Hero />
+      <QuickCategoriesStrip />
+      <CategoryBanners />
+      <FeatureBar />
+      <ProductSection title="مضافة حديثاً" products={PRODUCTS.slice(0, 8)} />
+      <BrandsStrip />
+      <ProductSection title="🔥 العروض" products={PRODUCTS.filter(p => p.badge === "عرض" || p.oldPrice)} accent />
+      <ProductSection title="الأكثر مبيعاً" products={PRODUCTS.slice(2, 10)} />
+      <CTASection />
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="bg-gradient-to-br from-[oklch(0.95_0.04_240)] to-[oklch(0.88_0.08_240)] overflow-hidden">
+      <div className="container mx-auto px-4 py-8 md:py-12 grid md:grid-cols-2 gap-6 items-center min-h-[420px]">
+        <div className="space-y-4 text-center md:text-right order-2 md:order-1">
+          <span className="inline-block px-3 py-1 bg-gold/20 text-secondary text-xs font-bold rounded-full">عرض الأسبوع</span>
+          <h1 className="text-3xl md:text-5xl font-extrabold text-foreground leading-tight">
+            مواد البناء والديكور<br />
+            <span className="text-primary">من المصدر إلى موقعك</span>
+          </h1>
+          <p className="text-muted-foreground text-lg">أسمنت، حديد تسليح، جبس بورد، دهانات، عزل صخري ومائي — جودة معتمدة وتوصيل لجميع مدن المملكة.</p>
+          <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+            <Link to="/category/$slug" params={{ slug: "building-materials" }} className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-bold rounded-md hover:bg-[var(--primary-dark)] transition-colors shadow-[var(--shadow-hover)]">
+              تسوّق مواد البناء <ChevronLeft className="w-4 h-4" />
+            </Link>
+            <Link to="/category/$slug" params={{ slug: "paints-coatings" }} className="inline-flex items-center gap-2 px-6 py-3 bg-gold text-gold-foreground font-bold rounded-md hover:opacity-90 transition-opacity">
+              تصفح الدهانات
+            </Link>
+          </div>
+        </div>
+        <div className="order-1 md:order-2">
+          <img src={heroCompressor} alt="ضاغط هواء" width={1600} height={700} className="w-full h-auto rounded-lg object-cover" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QuickCategoriesStrip() {
+  return (
+    <section className="py-8 bg-background border-b border-border">
+      <div className="container mx-auto px-4">
+        <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-thin">
+          {QUICK_CATEGORIES.map((c) => (
+            <Link
+              key={c.slug}
+              to="/category/$slug"
+              params={{ slug: c.slug }}
+              className="flex flex-col items-center gap-2 shrink-0 w-24 group"
+            >
+              <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center text-3xl group-hover:bg-primary/10 group-hover:scale-105 transition-all shadow-sm">
+                {c.emoji}
+              </div>
+              <span className="text-xs text-center font-medium text-foreground group-hover:text-primary transition-colors">
+                {c.name}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CategoryBanners() {
+  const banners = [
+    { img: bannerConstruction, title: "مواد البناء والأسمنت", slug: "building-materials" },
+    { img: bannerPowertools, title: "الدهانات والديكور", slug: "paints-coatings" },
+    { img: bannerGenerators, title: "العزل وحديد البروفايل", slug: "insulation" },
+  ];
+  return (
+    <section className="py-8">
+      <div className="container mx-auto px-4 grid md:grid-cols-3 gap-4">
+        {banners.map((b) => (
+          <Link
+            key={b.slug}
+            to="/category/$slug"
+            params={{ slug: b.slug }}
+            className="relative aspect-[16/9] rounded-xl overflow-hidden group shadow-[var(--shadow-card)]"
+          >
+            <img src={b.img} alt={b.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            <div className="absolute bottom-0 right-0 left-0 p-5">
+              <h3 className="text-white text-xl font-extrabold mb-2">{b.title}</h3>
+              <span className="inline-flex items-center gap-1 text-white/90 text-sm font-bold">
+                تسوّق الآن <ChevronLeft className="w-4 h-4" />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FeatureBar() {
+  const features = [
+    { icon: Truck, title: "شحن سريع", desc: "لجميع مدن المملكة" },
+    { icon: ShieldCheck, title: "ضمان معتمد", desc: "على جميع المنتجات" },
+    { icon: Headset, title: "دعم فني", desc: "خدمة عملاء 24/7" },
+    { icon: CreditCard, title: "دفع آمن", desc: "خيارات دفع متعددة" },
+  ];
+  return (
+    <section className="py-6 bg-muted/50 border-y border-border">
+      <div className="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+        {features.map((f) => (
+          <div key={f.title} className="flex items-center gap-3 p-3">
+            <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <f.icon className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="font-bold text-sm text-foreground">{f.title}</div>
+              <div className="text-xs text-muted-foreground">{f.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProductSection({ title, products, accent }: { title: string; products: typeof PRODUCTS; accent?: boolean }) {
+  return (
+    <section className={`py-10 ${accent ? "bg-accent/30" : ""}`}>
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-foreground border-b-4 border-primary pb-1">{title}</h2>
+          <Link to="/" className="text-sm font-bold text-primary hover:underline flex items-center gap-1">
+            عرض الكل <ChevronLeft className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {products.map((p) => <ProductCard key={p.id} product={p} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BrandsStrip() {
+  return (
+    <section className="py-8 bg-card border-y border-border">
+      <div className="container mx-auto px-4">
+        <h3 className="text-center text-sm font-bold text-muted-foreground mb-4">وكلاء معتمدون لأشهر الماركات العالمية</h3>
+        <div className="flex gap-6 overflow-x-auto items-center justify-start md:justify-center">
+          {BRANDS.map((b) => (
+            <div key={b} className="shrink-0 px-6 py-3 bg-muted rounded-md font-extrabold text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+              {b}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTASection() {
+  return (
+    <section className="py-12 relative overflow-hidden">
+      <img src={heroWelding} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/90 to-black/60" />
+      <div className="container mx-auto px-4 relative text-white text-center max-w-2xl">
+        <h2 className="text-3xl md:text-4xl font-extrabold mb-3">هل أنت مقاول أو صاحب ورشة؟</h2>
+        <p className="text-white/80 mb-6">احصل على عروض أسعار مخصصة وخصومات الكميات الكبيرة. فريقنا جاهز لمساعدتك في اختيار المعدات المناسبة لمشروعك.</p>
+        <a href={`https://wa.me/${COMPANY.whatsapp}`} className="inline-block px-8 py-3 bg-primary text-primary-foreground font-bold rounded-md hover:bg-[var(--primary-dark)] transition-colors">
+          تواصل مع فريق المبيعات
+        </a>
+      </div>
+    </section>
+  );
+}
