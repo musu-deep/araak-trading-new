@@ -4,17 +4,24 @@ import { Footer } from "@/components/site/Footer";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { ProductCard } from "@/components/site/ProductCard";
 import { QUICK_CATEGORIES, BRANDS, PRODUCTS, COMPANY } from "@/lib/araak-data";
-import heroCompressor from "@/assets/hero-compressor.jpg";
+import { useEffect, useState } from "react";
+import heroSlide1 from "@/assets/hero-slide-1.png";
+import heroSlide2 from "@/assets/hero-slide-2.png";
+import heroSlide3 from "@/assets/hero-slide-3.png";
+import heroSlide4 from "@/assets/hero-slide-4.png";
+import heroSlide5 from "@/assets/hero-slide-5.png";
 import heroWelding from "@/assets/hero-welding.jpg";
 import bannerGenerators from "@/assets/banner-generators.jpg";
 import bannerConstruction from "@/assets/banner-construction.jpg";
 import bannerPowertools from "@/assets/banner-powertools.jpg";
 import { ChevronLeft, Truck, ShieldCheck, Headset, CreditCard, Building2, PackageCheck, Factory, MapPinned } from "lucide-react";
 
+
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "أراك التجارية — معدات بناء وديكور وأدوات صناعية في السعودية" },
+      { title: "اراك التجارية — معدات بناء وديكور وأدوات صناعية في السعودية" },
       { name: "description", content: "تسوّق أحدث المعدات الصناعية، الأدوات الكهربائية، المولدات، الضواغط، ومعدات البناء بأفضل الأسعار وشحن سريع لجميع مدن المملكة." },
       { property: "og:title", content: "أراك التجارية" },
       { property: "og:description", content: "شريكك الموثوق في معدات البناء والديكور والأدوات الصناعية الاحترافية." },
@@ -30,9 +37,9 @@ function Index() {
   return (
     <div dir="rtl" className="min-h-screen bg-background font-sans">
       <Header />
-      <Hero />
-      <TrustBar />
+      <ImmersiveHero />
       <QuickCategoriesStrip />
+      <TrustBar />
       <CategoryBanners />
       <FeatureBar />
       <ProductSection title="مضافة حديثاً" products={PRODUCTS.slice(0, 8)} />
@@ -73,8 +80,161 @@ function Hero() {
           </div>
         </div>
         <div className="order-1 md:order-2">
-          <img src={heroCompressor} alt="ضاغط هواء" width={1600} height={700} className="w-full h-auto rounded-lg object-cover" />
+  <HeroImageSlider />
+</div>
+      </div>
+    </section>
+  );
+}
+
+function ImmersiveHero() {
+  const slides = [
+    {
+      img: heroSlide1,
+      eyebrow: "منصة التوريد المباشر",
+      title: "أراك التجارية",
+      desc: "حلول متكاملة لمشاريع البناء وقطاع الصناعة والتشغيل بجودة موثوقة وتسليم سريع.",
+    },
+    {
+      img: heroSlide2,
+      eyebrow: "من المصدر إلى موقعك",
+      title: "توريد يعتمد عليه",
+      desc: "مواد بناء، حديد، معدات صناعية، مولدات، ضواغط، دهانات، وسلامة مهنية في مكان واحد.",
+    },
+    {
+      img: heroSlide3,
+      eyebrow: "حلول المشاريع",
+      title: "شريكك في كل مرحلة",
+      desc: "من التخطيط والتوريد حتى التنفيذ والتشغيل، فريقنا يدعم احتياجات مشروعك.",
+    },
+    {
+      img: heroSlide4,
+      eyebrow: "منتجات احترافية",
+      title: "أكثر من 20,000 منتج",
+      desc: "خيارات واسعة للمقاولين والمصانع وفرق التشغيل والصيانة.",
+    },
+    {
+      img: heroSlide5,
+      eyebrow: "تغطية المملكة",
+      title: "توريد سريع لكل المناطق",
+      desc: "شبكة توريد وخدمة مبيعات جاهزة لتلبية طلبات المشاريع والمؤسسات.",
+    },
+  ];
+
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % slides.length);
+    }, 5500);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const current = slides[active];
+
+  return (
+    <section className="relative min-h-screen overflow-hidden bg-[#071f28]">
+      {slides.map((slide, index) => (
+        <img
+          key={slide.img}
+          src={slide.img}
+          alt={slide.title}
+          className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-in-out ${
+            index === active ? "opacity-100 scale-100" : "opacity-0 scale-105"
+          }`}
+        />
+      ))}
+
+     <div className="absolute inset-0 bg-gradient-to-r from-[#071f28]/85 via-[#071f28]/35 to-transparent" />
+<div className="absolute inset-0 bg-gradient-to-t from-[#071f28]/65 via-transparent to-black/10" />
+
+<div className="absolute inset-0 flex items-center">
+  <div className="container mx-auto px-6 md:px-12">
+    <div className="max-w-2xl text-white text-right md:text-left md:ml-10 lg:ml-20">
+      <span className="inline-flex mb-5 px-4 py-2 rounded-full bg-gold text-gold-foreground text-sm font-extrabold shadow-lg">
+        {current.eyebrow}
+      </span>
+
+      <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-5">
+        {current.title}
+      </h1>
+
+      <p className="text-lg md:text-2xl text-white/90 leading-relaxed mb-7 max-w-xl">
+        {current.desc}
+      </p>
+
+      <div className="grid grid-cols-3 gap-3 mb-7 max-w-xl">
+        <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
+          <div className="text-2xl font-extrabold text-gold">20,000+</div>
+          <div className="text-xs text-white/80">منتج صناعي</div>
         </div>
+        <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
+          <div className="text-2xl font-extrabold text-gold">120+</div>
+          <div className="text-xs text-white/80">مورد معتمد</div>
+        </div>
+        <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
+          <div className="text-2xl font-extrabold text-gold">5000+</div>
+          <div className="text-xs text-white/80">عميل ومقاول</div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-3 justify-start">
+        <a
+          href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+            "السلام عليكم، أحتاج عرض سعر خلال 24 ساعة من أراك التجارية."
+          )}`}
+          className="px-7 py-3.5 bg-gold text-gold-foreground font-bold rounded-xl hover:opacity-90 transition-opacity shadow-[var(--shadow-hover)]"
+        >
+          احصل على عرض سعر
+        </a>
+
+        <Link
+          to="/category/$slug"
+          params={{ slug: "building-materials" }}
+          className="px-7 py-3.5 bg-white/10 text-white border border-white/25 font-bold rounded-xl hover:bg-white/20 transition-colors backdrop-blur-md"
+        >
+          تصفح المنتجات
+        </Link>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <button
+        type="button"
+        onClick={() => setActive((active - 1 + slides.length) % slides.length)}
+        className="absolute right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/30 text-white hover:bg-black/50 transition-colors backdrop-blur-md"
+        aria-label="الشريحة السابقة"
+      >
+        ‹
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setActive((active + 1) % slides.length)}
+        className="absolute left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/30 text-white hover:bg-black/50 transition-colors backdrop-blur-md"
+        aria-label="الشريحة التالية"
+      >
+        ›
+      </button>
+
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.img}
+            type="button"
+            onClick={() => setActive(index)}
+            className={`h-2.5 rounded-full transition-all ${
+              index === active ? "w-10 bg-gold" : "w-2.5 bg-white/70 hover:bg-white"
+            }`}
+            aria-label={`عرض الشريحة ${index + 1}`}
+          />
+        ))}
+      </div>
+
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-white/80 text-xs animate-bounce">
+        مرّر للأسفل
       </div>
     </section>
   );
