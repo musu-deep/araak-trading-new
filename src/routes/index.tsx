@@ -146,60 +146,62 @@ function ImmersiveHero() {
         />
       ))}
 
-     <div className="absolute inset-0 bg-gradient-to-r from-[#071f28]/85 via-[#071f28]/35 to-transparent" />
-<div className="absolute inset-0 bg-gradient-to-t from-[#071f28]/65 via-transparent to-black/10" />
+      {/* Dark overlay on LEFT side because images have negative space there */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#071f28]/90 via-[#071f28]/45 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#071f28]/70 via-transparent to-black/10" />
 
-<div className="absolute inset-0 flex items-center">
-  <div className="container mx-auto px-6 md:px-12">
-    <div className="max-w-2xl text-white text-right md:text-left md:ml-10 lg:ml-20">
-      <span className="inline-flex mb-5 px-4 py-2 rounded-full bg-gold text-gold-foreground text-sm font-extrabold shadow-lg">
-        {current.eyebrow}
-      </span>
+      {/* Content overlay */}
+      <div className="absolute inset-0 flex items-center">
+  <div className="w-full px-6 md:px-12">
+    <div className="max-w-2xl text-white text-right md:text-left md:ml-8 lg:ml-20 md:mr-auto">
+            <span className="inline-flex mb-5 px-4 py-2 rounded-full bg-gold text-gold-foreground text-sm font-extrabold shadow-lg">
+              {current.eyebrow}
+            </span>
 
-      <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-5">
-        {current.title}
-      </h1>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-5">
+              {current.title}
+            </h1>
 
-      <p className="text-lg md:text-2xl text-white/90 leading-relaxed mb-7 max-w-xl">
-        {current.desc}
-      </p>
+            <p className="text-lg md:text-2xl text-white/90 leading-relaxed mb-7 max-w-xl md:mr-auto">
+              {current.desc}
+            </p>
 
-      <div className="grid grid-cols-3 gap-3 mb-7 max-w-xl">
-        <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
-          <div className="text-2xl font-extrabold text-gold">20,000+</div>
-          <div className="text-xs text-white/80">منتج صناعي</div>
-        </div>
-        <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
-          <div className="text-2xl font-extrabold text-gold">120+</div>
-          <div className="text-xs text-white/80">مورد معتمد</div>
-        </div>
-        <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
-          <div className="text-2xl font-extrabold text-gold">5000+</div>
-          <div className="text-xs text-white/80">عميل ومقاول</div>
+            <div className="grid grid-cols-3 gap-3 mb-7 max-w-xl md:mr-auto">
+              <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
+                <div className="text-2xl font-extrabold text-gold">20,000+</div>
+                <div className="text-xs text-white/80">منتج صناعي</div>
+              </div>
+              <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
+                <div className="text-2xl font-extrabold text-gold">120+</div>
+                <div className="text-xs text-white/80">مورد معتمد</div>
+              </div>
+              <div className="rounded-xl bg-white/10 border border-white/15 backdrop-blur-md p-3">
+                <div className="text-2xl font-extrabold text-gold">5000+</div>
+                <div className="text-xs text-white/80">عميل ومقاول</div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 justify-start max-w-xl">
+              <a
+                href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+                  "السلام عليكم، أحتاج عرض سعر خلال 24 ساعة من أراك التجارية."
+                )}`}
+                className="px-7 py-3.5 bg-gold text-gold-foreground font-bold rounded-xl hover:opacity-90 transition-opacity shadow-[var(--shadow-hover)]"
+              >
+                احصل على عرض سعر
+              </a>
+
+              <Link
+                to="/category/$slug"
+                params={{ slug: "building-materials" }}
+                className="px-7 py-3.5 bg-white/10 text-white border border-white/25 font-bold rounded-xl hover:bg-white/20 transition-colors backdrop-blur-md"
+              >
+                تصفح المنتجات
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div className="flex flex-wrap gap-3 justify-start">
-        <a
-          href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
-            "السلام عليكم، أحتاج عرض سعر خلال 24 ساعة من أراك التجارية."
-          )}`}
-          className="px-7 py-3.5 bg-gold text-gold-foreground font-bold rounded-xl hover:opacity-90 transition-opacity shadow-[var(--shadow-hover)]"
-        >
-          احصل على عرض سعر
-        </a>
-
-        <Link
-          to="/category/$slug"
-          params={{ slug: "building-materials" }}
-          className="px-7 py-3.5 bg-white/10 text-white border border-white/25 font-bold rounded-xl hover:bg-white/20 transition-colors backdrop-blur-md"
-        >
-          تصفح المنتجات
-        </Link>
-      </div>
-    </div>
-  </div>
-</div>
 
       <button
         type="button"
