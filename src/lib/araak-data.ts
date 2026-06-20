@@ -1,8 +1,28 @@
+import cementImg from "@/assets/categories/cement.png";
+import rebarImg from "@/assets/categories/rebar.png";
+import gypsumBoardImg from "@/assets/categories/gypsum-board.png";
+import cementBoardImg from "@/assets/categories/cement-board.png";
+import steelProfilesImg from "@/assets/categories/steel-profiles.png";
+import rockWoolImg from "@/assets/categories/rock-wool.png";
+import interiorPaintImg from "@/assets/categories/interior-paint.png";
+import wallpaperImg from "@/assets/categories/wallpaper.png";
+import waterproofingImg from "@/assets/categories/waterproofing.png";
+import dieselGeneratorsImg from "@/assets/categories/diesel-generators.png";
+import airCompressorsImg from "@/assets/categories/air-compressors.png";
+import fastenersImg from "@/assets/categories/fasteners.png";
+
 export type Category = {
   slug: string;
   name: string;
   icon?: string;
   children?: Category[];
+};
+
+export type QuickCategory = {
+  slug: string;
+  name: string;
+  image: string;
+  desc: string;
 };
 
 export const CATEGORIES: Category[] = [
@@ -46,78 +66,6 @@ export const CATEGORIES: Category[] = [
       { slug: "air-powered-tools", name: "عدد هوائية" },
       { slug: "air-dryers", name: "مجففات الهواء" },
       { slug: "air-tanks", name: "خزانات الهواء" },
-    ],
-  },
-  {
-    slug: "cleaning-solutions",
-    name: "معدات تنظيف وجلي",
-    children: [
-      { slug: "floor-grinders", name: "جلايات الأرضيات" },
-      { slug: "vacuum-cleaners", name: "مكانس كهربائية" },
-      { slug: "pressure-washers", name: "مكائن غسيل بالضغط" },
-    ],
-  },
-  {
-    slug: "generators-engines",
-    name: "مولدات ومحركات",
-    children: [
-      { slug: "diesel-generators", name: "مولدات ديزل" },
-      { slug: "gasoline-generators", name: "مولدات بنزين" },
-      { slug: "diesel-engines", name: "محركات ديزل" },
-      { slug: "gasoline-engines", name: "محركات بنزين" },
-    ],
-  },
-  {
-    slug: "construction-equipment",
-    name: "معدات بناء ومقاولات",
-    children: [
-      { slug: "road-rollers", name: "مداحل الطرق" },
-      { slug: "plate-compactor", name: "رصاصات تربة" },
-      { slug: "tamping-rammer", name: "دكاك أرضيات" },
-      { slug: "concrete-solutions", name: "حلول الخرسانة" },
-      { slug: "core-drills", name: "كور تخريم الخرسانة" },
-      { slug: "tile-cutters-saws", name: "مقصات ومناشير بلاط" },
-    ],
-  },
-  {
-    slug: "lifting-material-handling",
-    name: "معدات رفع وتحميل",
-    children: [
-      { slug: "scales", name: "موازين صناعية" },
-      { slug: "pallet-trucks", name: "رافعة شوكية" },
-      { slug: "stackers", name: "ستاكر طبالي" },
-      { slug: "chain-blocks", name: "أوناش يدوية" },
-      { slug: "electric-hoists", name: "أوناش كهربائية" },
-    ],
-  },
-  {
-    slug: "automotive-workshop-tools",
-    name: "معدات ورش سيارات",
-    children: [
-      { slug: "floor-jacks", name: "جاكات أرضية" },
-      { slug: "tire-changers", name: "مكائن تغيير كفرات" },
-      { slug: "wheel-balancers", name: "مكائن ترصيص" },
-      { slug: "battery-chargers", name: "شواحن بطاريات" },
-    ],
-  },
-  {
-    slug: "welding-cutting-equipment",
-    name: "معدات لحام وقطع",
-    children: [
-      { slug: "arc-welders", name: "مكائن لحام كهرباء" },
-      { slug: "tig-welders", name: "مكائن لحام TIG" },
-      { slug: "mig-welders", name: "مكائن لحام MIG" },
-      { slug: "plasma-cutters", name: "مكائن قطع بلازما" },
-    ],
-  },
-  {
-    slug: "garden-agriculture-equipment",
-    name: "معدات زراعة وحدائق",
-    children: [
-      { slug: "water-pumps", name: "مضخات المياه" },
-      { slug: "chain-saws", name: "مناشير حطب" },
-      { slug: "lawn-mowers", name: "جزازات عشب" },
-      { slug: "hedge-trimmers", name: "مقصات شجر" },
     ],
   },
   {
@@ -210,24 +158,92 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-export const QUICK_CATEGORIES = [
-  { slug: "cement", name: "الأسمنت", emoji: "🧱" },
-  { slug: "rebar", name: "حديد التسليح", emoji: "🔩" },
-  { slug: "gypsum-board", name: "جبس بورد", emoji: "🪵" },
-  { slug: "cement-board", name: "أسمنت بورد", emoji: "🧰" },
-  { slug: "steel-profiles", name: "حديد البروفايل", emoji: "🏗️" },
-  { slug: "rock-wool", name: "الصوف الصخري", emoji: "🧶" },
-  { slug: "interior-paint", name: "دهانات داخلية", emoji: "🎨" },
-  { slug: "wallpaper", name: "ورق جدران", emoji: "🖼️" },
-  { slug: "waterproofing", name: "عزل مائي", emoji: "💧" },
-  { slug: "diesel-generators", name: "مولدات ديزل", emoji: "⚡" },
-  { slug: "air-compressors", name: "ضواغط الهواء", emoji: "💨" },
-  { slug: "fasteners", name: "براغي ومسامير", emoji: "🔧" },
+export const QUICK_CATEGORIES: QuickCategory[] = [
+  {
+    slug: "cement",
+    name: "الأسمنت",
+    image: cementImg,
+    desc: "توريد أسمنت للمشاريع",
+  },
+  {
+    slug: "rebar",
+    name: "حديد التسليح",
+    image: rebarImg,
+    desc: "حديد معتمد للبناء",
+  },
+  {
+    slug: "gypsum-board",
+    name: "جبس بورد",
+    image: gypsumBoardImg,
+    desc: "ألواح وتشطيبات داخلية",
+  },
+  {
+    slug: "cement-board",
+    name: "أسمنت بورد",
+    image: cementBoardImg,
+    desc: "ألواح مقاومة وعملية",
+  },
+  {
+    slug: "steel-profiles",
+    name: "حديد البروفايل",
+    image: steelProfilesImg,
+    desc: "مقاطع معدنية للمشاريع",
+  },
+  {
+    slug: "rock-wool",
+    name: "الصوف الصخري",
+    image: rockWoolImg,
+    desc: "حلول عزل حراري وصوتي",
+  },
+  {
+    slug: "interior-paint",
+    name: "دهانات داخلية",
+    image: interiorPaintImg,
+    desc: "تشطيبات ودهانات احترافية",
+  },
+  {
+    slug: "wallpaper",
+    name: "ورق جدران",
+    image: wallpaperImg,
+    desc: "خيارات ديكور وتشطيب",
+  },
+  {
+    slug: "waterproofing",
+    name: "عزل مائي",
+    image: waterproofingImg,
+    desc: "مواد عزل وحماية",
+  },
+  {
+    slug: "diesel-generators",
+    name: "مولدات ديزل",
+    image: dieselGeneratorsImg,
+    desc: "طاقة احتياطية للمواقع",
+  },
+  {
+    slug: "air-compressors",
+    name: "ضواغط الهواء",
+    image: airCompressorsImg,
+    desc: "معدات هواء صناعية",
+  },
+  {
+    slug: "fasteners",
+    name: "براغي ومسامير",
+    image: fastenersImg,
+    desc: "مثبتات ولوازم تركيب",
+  },
 ];
 
 export const BRANDS = [
-  "JOTUN", "SIPES", "KNAUF", "SAINT-GOBAIN", "ROCKWOOL",
-  "SIKA", "DEWALT", "MAKITA", "BOSCH", "HONDA",
+  "JOTUN",
+  "SIPES",
+  "KNAUF",
+  "SAINT-GOBAIN",
+  "ROCKWOOL",
+  "SIKA",
+  "DEWALT",
+  "MAKITA",
+  "BOSCH",
+  "HONDA",
 ];
 
 export type Product = {
@@ -261,16 +277,16 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const BRANCHES = [
-  { city: "الرياض", address: "حي الصناعية القديمة، شارع الستين", phone: "+966 11 234 5678" },
-  { city: "جدة", address: "حي الصناعية، طريق المدينة", phone: "+966 12 345 6789" },
-  { city: "الدمام", address: "حي الصناعية الثانية", phone: "+966 13 456 7890" },
+  { city: "جدة", address: "حي المروة، شارع الستين مع تقاطع حراء", phone: "+966503544766" },
+  { city: "جدة", address: "حي الروضة | طريق المدينة", phone: "+966503544766" },
+  { city: "جيزان", address: "حي الصناعية الثانية", phone: "+966503544766" },
 ];
 
 export const COMPANY = {
   name: "أراك التجارية",
   domain: "araak.net",
-  phone: "920012345",
-  whatsapp: "966500000000",
+  phone: "0126440098",
+  whatsapp: "9665503544766",
   email: "info@araak.net",
   tagline: "شريكك الموثوق في مواد البناء والدهانات ومواد العزل والمعدات الصناعية",
 };

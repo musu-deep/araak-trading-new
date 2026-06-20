@@ -32,7 +32,7 @@ export function Header() {
         <div className="container mx-auto px-4 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5" /> التوصيل إلى: <strong>الرياض</strong>
+              <MapPin className="w-3.5 h-3.5" /> التوصيل إلى: <strong>جدة مجاناً</strong>
             </span>
             <span className="hidden md:inline opacity-70">شحن لجميع مدن المملكة</span>
           </div>
